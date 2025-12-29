@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Profili | Viento Car</title>
+    <link rel="stylesheet" href="profil.css">
+    <style>
+        /* sadece bu sayfaya özgü CSS buraya gelecek (Adım 2'de ekleyeceğiz) */
+        /* bu sayfanın koyu temasını korumak için body arka planını ayarla */
+        body {
+            background: linear-gradient(135deg, #050d1f 0%, #0a1e4a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ana Sayfa'daki footer stillerini bu sayfada kullanmak için */
+        footer {
+            margin-top: auto;
+            background: #0a1e4a;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="images/viento_car_logo.jpg" alt="Viento Car Logo" class="logo-img">
+                <span>Viento</span> Car
+            </a>
+           
+            <div class="nav-buttons">
+                <a href="klonSayfa.html" class="btn btn-secondary">Kullanıcı Sayfasına Dön</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-main">
+        <div class="profile-container">
+            <h1 class="profile-title">Hoş Geldin, Kullanıcı Adı</h1>
+            
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="profilBolumunuGoster('bilgiler')">Profil Bilgileri</button>
+                <button class="tab-btn" onclick="profilBolumunuGoster('yolculuklar')">Yolculuklarım</button>
+                <button class="tab-btn" onclick="profilBolumunuGoster('degerlendirmeler')">Değerlendirmeler</button>
+                <button class="tab-btn" onclick="profilBolumunuGoster('ayarlar')">Ayarlar</button>
+            </div>
+
+            <div id="bilgiler" class="profile-content active">
+                <div class="profile-card">
+                    <img src="images2/user (1).png" alt="Profil Fotoğrafı" class="profile-avatar">
+                    <div class="info-group">
+                        <label>Ad Soyad:</label><span>Sefa Ablay</span>
+                    </div>
+                    <div class="info-group">
+                        <label>E-posta:</label><span>sefa.ablay@mail.com</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Puan:</label><span class="rating">⭐️ 4.8 / 5</span>
+                    </div>
+                    <button class="btn-primary">Profili Düzenle</button>
+
+                    <div id="profil-duzenle-alani" class="profile-card" style="display:none;">
+                    <img src="images2/user (1).png" alt="Profil Fotoğrafı" class="profile-avatar">
+                
+                    <div class="form-group">
+                        <label>Ad Soyad:</label>
+                        <input type="text" id="duzenle-ad-statik" value="Sefa Ablay">
+                    </div>
+                
+                    <div class="form-group">
+                        <label>E-posta:</label>
+                        <input type="email" id="duzenle-eposta-statik" value="sefa.ablay@mail.com">
+                    </div>
+                
+                    <div class="edit-buttons">
+                        <button class="btn-primary" id="kaydet-btn-statik">Kaydet</button>
+                        <button class="btn-secondary" id="iptal-btn-statik">İptal</button>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+
+            <div id="yolculuklar" class="profile-content">
+                <h2>Yaklaşan Yolculuklar</h2>
+                <p>Yaklaşan yolculuk planınız bulunmamaktadır.</p>
+            </div>
+
+            <div id="degerlendirmeler" class="profile-content">
+                <h2>Sürücü Değerlendirmeleri</h2>
+                <p>Henüz bir değerlendirme almadınız.</p>
+            </div>
+
+            <div id="ayarlar" class="profile-content">
+                <h2>Hesap Ayarları</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Yeni Şifre</label>
+                        <input type="password" placeholder="Yeni Şifreniz">
+                    </div>
+                    <button class="btn-primary">Şifreyi Güncelle</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Viento Car. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        // sekme geçişleri için basit JavaScript
+       
+        function profilBolumunuGoster(bolumId) {
+            const icerikler = document.querySelectorAll('.profile-content'); 
+            const sekmeler = document.querySelectorAll('.profile-tabs .tab-btn'); 
+
+            icerikler.forEach(icerik => icerik.classList.remove('active')); 
+            sekmeler.forEach(sekme => sekme.classList.remove('active')); 
+
+            document.getElementById(bolumId).classList.add('active');
+            // tıklanan butonu aktif hale getir
+            document.querySelector(`.profile-tabs button[onclick*='${bolumId}']`).classList.add('active');
+        }
+
+        // ilk yüklendiğinde "Profil Bilgileri" sekmesini göster
+        document.addEventListener('DOMContentLoaded', () => {
+            profilBolumunuGoster('bilgiler');
+        });
+
+        // çıkış yap butonu
+        
+        document.getElementById('cikis-yap-btn').addEventListener('click', (olay) => { // e -> olay
+             olay.preventDefault();
+             if (confirm("Çıkış yapmak istediğinizden emin misiniz?")) {
+                 // Gerçekte burada kullanıcı oturumu sonlandırılır
+                 window.location.href = 'giris.html';
+             }
+        });
+
+//     //sonradan ekledğim profil dçüzenle kısmı dkt//
+
+document.addEventListener("DOMContentLoaded", () => {
+    
+    const kartOrijinalHTML = document.querySelector(".profile-card").innerHTML; 
+    const kart = document.querySelector(".profile-card");
+
+    
+    function spanlariGetir() {
+        return {
+            adSpan: document.querySelector("#bilgiler .info-group:nth-of-type(1) span"), 
+            epostaSpan: document.querySelector("#bilgiler .info-group:nth-of-type(2) span"), 
+            puanSpan: document.querySelector("#bilgiler .rating") 
+        };
+    }
+
+    const duzenleBtn = document.querySelector(".profile-card .btn-primary"); 
+
+    duzenleBtn.addEventListener("click", () => {
+        // mevcut span verilerini çek
+        const { adSpan, epostaSpan, puanSpan } = spanlariGetir();
+
+        const ad = adSpan.textContent.trim(); 
+        const eposta = epostaSpan.textContent.trim(); 
+        const puan = puanSpan.textContent.trim(); 
+
+        // düzenleme modu HTML'i
+       
+        kart.innerHTML = `
+            <img src="avatar.jpg" alt="Profil Fotoğrafı" class="profile-avatar">
+
+            <div class="info-group">
+                <label>Ad Soyad:</label>
+                <input type="text" id="duzenle-ad" value="${ad}">
+            </div>
+
+            <div class="info-group">
+                <label>E-posta:</label>
+                <input type="email" id="duzenle-eposta" value="${eposta}">
+            </div>
+
+            <div class="info-group">
+                <label>Puan:</label>
+                <span class="rating">${puan}</span>
+            </div>
+
+            <button id="profili-kaydet" class="btn-primary">Kaydet</button>
+            <button id="duzenlemeyi-iptal" class="btn-secondary">İptal</button>
+        `;
+
+        // kaydet
+        document.getElementById("profili-kaydet").addEventListener("click", () => {
+            const yeniAd = document.getElementById("duzenle-ad").value; 
+            const yeniEposta = document.getElementById("duzenle-eposta").value; 
+
+            // kartı eski orijinal HTML'e döndür
+            kart.innerHTML = kartOrijinalHTML;
+
+            // güncel span’ları yeniden seç
+            const { adSpan, epostaSpan } = spanlariGetir();
+
+            // yeni değerleri yaz
+            adSpan.textContent = yeniAd;
+            epostaSpan.textContent = yeniEposta;
+
+            // düzenleme butonunu yeniden aktif et
+            const yeniDuzenleBtn = document.querySelector(".profile-card .btn-primary"); 
+            yeniDuzenleBtn.addEventListener("click", duzenleBtn.onclick);
+
+            alert("Profil başarıyla güncellendi!");
+        });
+
+        // iptal
+        document.getElementById("duzenlemeyi-iptal").addEventListener("click", () => {
+            kart.innerHTML = kartOrijinalHTML;
+
+            // düzenleme butonunu yeniden aktif et
+            const yeniDuzenleBtn = document.querySelector(".profile-card .btn-primary"); 
+            yeniDuzenleBtn.addEventListener("click", duzenleBtn.onclick);
+        });
+    });
+});
+    </script>
+</body>
+</html>
+
+

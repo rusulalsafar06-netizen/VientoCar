@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viento Car - Şehirlerarası Araç Paylaşımı</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   
+    <header>
+        
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a href="#" class="logo d-flex align-items-center">
+                      <img src="images/viento_car_logo.jpg" alt="Viento Car Logo" class="logo-img">
+                    <span>Viento</span> Car
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                      <li class="nav-item"><a  href="#arama" class="nav-link" >Yolculuk Ara</a></li>
+                      <li class="nav-item"><a href="#yolculuk-ekle"  class="nav-link" >Yolculuk Ekle</a></li>
+                      <li class="nav-item"><a class="nav-link" href="#nasil-calisir">Nasıl Çalışır?</a></li>
+                      <li class="nav-item"><a class="nav-link" href="#hakkimizda">Hakkımızda</a></li>
+                  </ul>
+
+                  <div class="nav-buttons d-flex align-items-center gap-2">
+                      <a href="giris.html" class="btn btn-secondary">Giriş Yap</a>
+                      <a href="giris.html" class="btn btn-primary">Kayıt Ol</a>
+
+                  </div>
+
+                  
+                </div>
+            </div>
+
+        </nav>
+
+
+    </header>
+
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Türkiye'nin En <span>Güvenilir</span> Yolculuk Platformu</h1>
+            <p>Şehirlerarası yolculuklarınızı paylaşın, tasarruf edin ve yeni insanlarla tanışın.</p>
+            
+            <div class="search-box" id="arama">
+                <form class="search-form">
+                    <div class="form-group">
+                        <label for="nereden">Nereden</label>
+                        <input type="text" id="nereden" placeholder="Örn: İstanbul" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nereye">Nereye</label>
+                        <input type="text" id="nereye" placeholder="Örn: Ankara" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tarih">Tarih</label>
+                        <input type="date" id="tarih" required>
+                    </div>
+                    <button type="submit" class="btn btn-search">Ara</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="features">
+        <h2 class="section-title">Neden <span>Viento Car?</span></h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Ekonomik</h3>
+                <p>Maliyetleri azaltın.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡</div>
+                <h3>Güvenli</h3>
+                <p>Doğrulanmış profiller.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Çevre Dostu</h3>
+                <p>Karbon ayak izini azaltın.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Sosyal</h3>
+                <p>Yeni bağlantılar kurun.</p>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="how-it-works" id="nasil-calisir">
+        <h2 class="section-title">Nasıl <span>Çalışır?</span></h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Kayıt Olun</h3>
+                <p>Ücretsiz hesap oluşturun ve profilinizi tamamlayın</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Yolculuk Arayın</h3>
+                <p>Gitmek istediğiniz güzergahta yolculuk arayın veya kendi yolculuğunuzu ekleyin</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Rezervasyon Yapın</h3>
+                <p>Uygun yolculuğu bulun, sürücüyle iletişime geçin ve yerinizi ayırtın</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Yola Çıkın</h3>
+                <p>Belirlenen zamanda buluşun ve güvenli bir yolculuğa çıkın</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="journeyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Yolculuk <span>Ekle</span></h2>
+                <button class="close-btn" onclick="modaliKapat()">&times;</button>
+            </div>
+
+            <div class="info-box">
+                ℹ️ Yolculuğunuzu ekleyerek diğer kullanıcıların sizinle yolculuk yapmasına imkan tanıyın.
+            </div>
+
+            <form class="modal-form" onsubmit="yolculukFormunuGonder(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="journey-from">Nereden</label>
+                        <input type="text" id="journey-from" placeholder="Örn: İstanbul" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="journey-to">Nereye</label>
+                        <input type="text" id="journey-to" placeholder="Örn: Ankara" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="journey-date">Tarih</label>
+                        <input type="date" id="journey-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="journey-time">Saat</label>
+                        <input type="time" id="journey-time" required>
+                    </div>
+                </div>
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label for="journey-seats">Boş Koltuk</label>
+                        <select id="journey-seats" required>
+                            <option value="">Seçiniz</option>
+                            <option value="1">1 Kişi</option>
+                            <option value="2">2 Kişi</option>
+                            <option value="3">3 Kişi</option>
+                            <option value="4">4 Kişi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="journey-price">Kişi Başı Ücret</label>
+                        <input type="number" id="journey-price" placeholder="₺" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="journey-luggage">Bagaj</label>
+                        <select id="journey-luggage" required>
+                            <option value="">Seçiniz</option>
+                            <option value="small">Küçük</option>
+                            <option value="medium">Orta</option>
+                            <option value="large">Büyük</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="journey-vehicle">Araç Bilgisi</label>
+                    <input type="text" id="journey-vehicle" placeholder="Örn: Volkswagen Passat 2020 Beyaz" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="journey-stops">Ara Duraklar (Opsiyonel)</label>
+                    <input type="text" id="journey-stops" placeholder="Örn: Bolu, Düzce">
+                </div>
+
+                <div class="form-group">
+                    <label for="journey-notes">Ek Notlar (Opsiyonel)</label>
+                    <textarea id="journey-notes" placeholder="Yolculuk hakkında yolcuların bilmesi gereken özel notlar..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="journey-music" style="width: auto;">
+                        <span>🎵 Müzik çalabilir</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="journey-smoking" style="width: auto;">
+                        <span>🚭 Sigara içilebilir</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    ✨ Yolculuğu Yayınla
+                </button>
+            </form>
+        </div>
+    </div>
+   
+    <section class="cta" id="yolculuk-ekle">
+        <h2>Hemen Başlayın!</h2>
+        <p>Bir sonraki yolculuğunuz için koltuğunuzu şimdi ayırtın veya kendi yolculuğunuzu ekleyin</p>
+        <a href="giris.html" class="btn btn-primary">Ücretsiz Kayıt Ol</a>
+    </section>
+
+   
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Viento Car</h3>
+                <p>Türkiye'nin en güvenilir şehirlerarası araç paylaşım platformu.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Nasıl Çalışır?</a></li>
+                    <li><a href="#">Güvenlik</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Yardım</h3>
+                <ul>
+                    <li><a href="#">SSS</a></li>
+                    <li><a href="#">İletişim</a></li>
+                    <li><a href="#">Kullanım Koşulları</a></li>
+                    <li><a href="#">Gizlilik Politikası</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>İletişim</h3>
+                <ul>
+                    <li> vientocar@gmail.com</li>
+                    <li> +90 (212) 123 45 67</li>
+                    <li>Ankara, Türkiye</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Viento Car. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <script>
+      
+      function modalAc() {
+            document.getElementById('yolculukModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function modalKapat() {
+            document.getElementById('yolculukModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Modal dışına tıklanınca kapat
+        window.onclick = function(olay) { 
+            const modal = document.getElementById('yolculukModal');
+            if (olay.target === modal) {
+                modalKapat();
+            }
+        }
+
+        // ESC tuşu ile kapat
+        document.addEventListener('keydown', function(olay) { 
+            if (olay.key === 'Escape') {
+                modalKapat();
+            }
+        });
+
+        function yolculukGonderiminiIsle(olay) { 
+            olay.preventDefault();
+            
+
+            const yolculukVerileri = {
+                nereden: document.getElementById('yolculuk-nereden').value,
+                nereye: document.getElementById('yolculuk-nereye').value,
+                tarih: document.getElementById('yolculuk-tarihi').value,
+                saat: document.getElementById('yolculuk-saati').value,
+                koltuk: document.getElementById('yolculuk-koltuk').value,
+                ucret: document.getElementById('yolculuk-ucret').value,
+                bagaj: document.getElementById('yolculuk-bagaj').value,
+                arac: document.getElementById('yolculuk-arac').value,
+                duraklar: document.getElementById('yolculuk-duraklar').value,
+                notlar: document.getElementById('yolculuk-notlar').value,
+                muzik: document.getElementById('yolculuk-muzik').checked,
+                sigara: document.getElementById('yolculuk-sigara').checked
+            };
+
+          
+            console.log('Yolculuk Bilgileri:', yolculukVerileri);
+            alert(`✅ Yolculuğunuz başarıyla eklendi!\n\n${yolculukVerileri.nereden} → ${yolculukVerileri.nereye}\nTarih: ${yolculukVerileri.tarih} ${yolculukVerileri.saat}\nBoş Koltuk: ${yolculukVerileri.koltuk} kişi\nÜcret: ${yolculukVerileri.ucret}₺`);
+            
+            modalKapat();
+            olay.target.reset();
+        }
+
+        
+
+        function kullaniciMenusuGecis() {
+        const acilirMenu = document.getElementById('kullaniciAcilirMenu'); 
+        acilirMenu.style.display = acilirMenu.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+
+ // Dropdown dışına tıklayınca kapat
+ window.addEventListener('click', function(e) {
+        const acilirMenu = document.getElementById('kullaniciAcilirMenu');
+        const profilResmi = document.querySelector('.user-avatar'); 
+        if (!profilResmi.contains(e.target) && !acilirMenu.contains(e.target)) {
+            acilirMenu.style.display = 'none';
+        }
+    });
+
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+
+// Ana sayfa search form'unu bul ve submit olayını değiştir
+document.addEventListener('DOMContentLoaded', function() {
+    const aramaFormu = document.querySelector('.search-form');
+    
+    if (aramaFormu) {
+        aramaFormu.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Form verilerini al
+            const nereden = document.getElementById('nereden').value;
+            const nereye = document.getElementById('nereye').value;
+            const tarih = document.getElementById('tarih').value;
+            
+            // Validasyon
+            if (!nereden || !nereye || !tarih) {
+                alert('⚠️ Lütfen tüm alanları doldurun!');
+                return;
+            }
+            
+            // URL parametrelerini oluştur
+            const params = new URLSearchParams({
+                nereden: nereden,
+                nereye: nereye,
+                tarih: tarih
+            });
+            
+            // Arama sonuçları sayfasına yönlendir
+            window.location.href = `arama-sonuclari.html?${params.toString()}`;
+        });
+    }
+});
+    </script>
+
+
+</body>
+</html>
